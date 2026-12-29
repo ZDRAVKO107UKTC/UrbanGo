@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+import jwt
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from jose import jwt, JWTError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -31,7 +31,7 @@ def require_role(required_role: str):
 
         try:
             payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG])
-        except JWTError:
+        except jwt.InvalidTokenError:
             raise HTTPException(status_code=401, detail="Invalid token")
 
         if payload.get("role") != required_role:
