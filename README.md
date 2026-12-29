@@ -7,13 +7,26 @@ The system is designed with clean architecture principles, transactional safety,
 
 ## Tech Stack
 
-- **Python 3.11**
+- **Python 3.12+**
 - **FastAPI**
 - **PostgreSQL**
-- **SQLAlchemy 2.0**
-- **JWT (jose)**
+- **SQLAlchemy 2.1**
+- **JWT (PyJWT)**
 - **Pytest**
 - **Uvicorn**
+
+---
+
+## Configuration
+
+Create a `.env` file in the project root (it is git-ignored):
+
+```
+DATABASE_URL=postgresql+psycopg://user:password@localhost:5432/urbango
+JWT_SECRET=<at least 32 random bytes>
+```
+
+Generate a secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
 
 ---
 

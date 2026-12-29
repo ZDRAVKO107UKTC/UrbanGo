@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import Text, DateTime
 from app.core.db import Base
-from datetime import datetime
+from datetime import datetime, timezone
 
 class TokenBlacklist(Base):
     __tablename__ = "token_blacklist"
@@ -10,5 +10,5 @@ class TokenBlacklist(Base):
     token: Mapped[str] = mapped_column(Text, unique=True, nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=datetime.utcnow
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

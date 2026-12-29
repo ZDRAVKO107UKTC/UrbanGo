@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS users (
     role VARCHAR(16) NOT NULL,
     full_name VARCHAR(120) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash TEXT,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     driver_available BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),

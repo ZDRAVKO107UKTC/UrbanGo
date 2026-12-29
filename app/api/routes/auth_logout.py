@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+import jwt
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
-from jose import jwt
 
 from app.core.db import get_db
 from app.core.security import JWT_SECRET, JWT_ALG
@@ -22,7 +22,7 @@ def logout(
 
     try:
         payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG])
-    except Exception:
+    except jwt.InvalidTokenError:
         raise HTTPException(status_code=401, detail="Invalid token")
 
     expires_at = datetime.fromtimestamp(payload["exp"], tz=timezone.utc)

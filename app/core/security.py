@@ -1,14 +1,19 @@
 from __future__ import annotations
 
 import hashlib
-import bcrypt
+import os
 from datetime import datetime, timedelta, timezone
-from passlib.context import CryptContext
-from jose import jwt
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+import bcrypt
+import jwt
+from dotenv import load_dotenv
 
-JWT_SECRET = "CHANGE_ME"
+load_dotenv()
+
+JWT_SECRET = os.getenv("JWT_SECRET", "")
+if len(JWT_SECRET.encode("utf-8")) < 32:
+    raise RuntimeError("JWT_SECRET must be set to at least 32 bytes")
+
 JWT_ALG = "HS256"
 JWT_EXPIRES_MIN = 60
 
